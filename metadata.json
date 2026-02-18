@@ -1,0 +1,5 @@
+{
+  "name": "Testing Accessories log",
+  "description": "A comprehensive accessory tracking system for developers to log daily equipment usage and for admins to monitor inventory and trends.",
+  "requestFramePermissions": []
+}
