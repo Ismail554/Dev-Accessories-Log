@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UserRole, User } from '../types';
 import { ADMIN_CREDENTIALS } from '../constants';
+import { saveUserToRegistry } from '../services/storageService';
 
 interface LoginProps {
   onLogin: (user: User) => void;
@@ -28,6 +29,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
       email: devEmail,
       role: UserRole.DEVELOPER
     };
+    saveUserToRegistry(user);
     onLogin(user);
   };
 
@@ -48,7 +50,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden border border-slate-100">
-        
+
         {/* Header */}
         <div className="bg-indigo-600 p-8 text-center">
           <h1 className="text-2xl font-bold text-white mb-2">Daily Accessories Log</h1>
@@ -57,13 +59,13 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
         {/* Tabs */}
         <div className="flex border-b border-slate-200">
-          <button 
+          <button
             onClick={() => setActiveTab('developer')}
             className={`flex-1 py-4 text-sm font-semibold transition-colors ${activeTab === 'developer' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-700'}`}
           >
             Developer Login
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('admin')}
             className={`flex-1 py-4 text-sm font-semibold transition-colors ${activeTab === 'admin' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-700'}`}
           >
@@ -78,12 +80,12 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               <div className="text-center mb-6">
                 <p className="text-sm text-slate-500">Enter your details to log daily usage.</p>
               </div>
-              
+
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Full Name</label>
-                <input 
-                  type="text" 
-                  required 
+                <input
+                  type="text"
+                  required
                   value={devName}
                   onChange={(e) => setDevName(e.target.value)}
                   className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
@@ -93,9 +95,9 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Employee ID</label>
-                <input 
-                  type="text" 
-                  required 
+                <input
+                  type="text"
+                  required
                   value={devId}
                   onChange={(e) => setDevId(e.target.value)}
                   className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
@@ -105,9 +107,9 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Email</label>
-                <input 
-                  type="email" 
-                  required 
+                <input
+                  type="email"
+                  required
                   value={devEmail}
                   onChange={(e) => setDevEmail(e.target.value)}
                   className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
@@ -121,7 +123,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             </form>
           ) : (
             <form onSubmit={handleAdminSubmit} className="space-y-4">
-               <div className="text-center mb-6">
+              <div className="text-center mb-6">
                 <p className="text-sm text-slate-500">Secure area for management.</p>
               </div>
 
@@ -133,9 +135,9 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Username</label>
-                <input 
-                  type="text" 
-                  required 
+                <input
+                  type="text"
+                  required
                   value={adminUser}
                   onChange={(e) => setAdminUser(e.target.value)}
                   className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
@@ -144,16 +146,16 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Password</label>
-                <input 
-                  type="password" 
-                  required 
+                <input
+                  type="password"
+                  required
                   value={adminPass}
                   onChange={(e) => setAdminPass(e.target.value)}
                   className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
                 />
               </div>
 
-               <button type="submit" className="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-lg transition-all mt-4">
+              <button type="submit" className="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-lg transition-all mt-4">
                 Login as Admin
               </button>
             </form>
